@@ -24,7 +24,10 @@ export class Login {
         this.successMessage.set('You are logged in!')
         // TODO: redirect to courses. Make sure to protect it.
       },
-      error: () => this.errorMessage.set('Could not log in. Check your email and password.'),
+      error: (err) => {
+        console.log(err.status, err.error);
+        this.errorMessage.set('Could not log in. Check your email and password.')
+      },
     });
   }
 }

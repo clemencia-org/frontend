@@ -23,7 +23,10 @@ export class Register {
 
     this.authApi.register(username, email, password).subscribe({
       next: () => this.successMessage.set('Account created! You can now log in.'),
-      error: () => this.errorMessage.set('Something went wrong. Please try again.'),
+      error: (err) => { 
+        console.log(err.status, err.error);
+        this.errorMessage.set('Something went wrong. Please try again.')
+      },
     });
   }
 }
