@@ -1,3 +1,30 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+
+@theme {
+  /* Greens */
+  --color-clemencia-green-light: #8edb7c;
+  --color-clemencia-green: #5fc847;       /* brand color */
+  --color-clemencia-green-dark: #3f9a2c;
+
+  /* Grays */
+  --color-background: #121413;            /* page background */
+  --color-surface: #1c1f1e;               /* cards, navigation */
+  --color-line: #2e3331;                  /* borders */
+
+  /* Text and alerts */
+  --color-content: #eceeed;
+  --color-muted: #a3aaa7;                 /* secondary text */
+  --color-warning-red: #f87171;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-content;
+  }
+}
