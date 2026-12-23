@@ -1,1 +1,19 @@
-<p>course-list works!</p>
+<main class="mx-auto max-w-5xl px-4 py-12">
+  <h1 class="text-3xl font-bold text-clemencia-green">Choose your course</h1>
+  <p class="mt-2 text-muted">Learn Spanish through immersion.</p>
+
+  <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    @for (course of courses; track course.slug) {
+      <app-course-card [course]="course" />
+    }
+  </div>
+
+  <section class="mt-12 rounded-xl border border-line bg-surface p-6">
+    <h2 class="text-xl font-bold">What you'll find</h2>
+    <ul class="mt-4 grid gap-4 text-muted md:grid-cols-3">
+      <li><strong class="block text-content">Stories</strong> Read Spanish in context.</li>
+      <li><strong class="block text-content">Lessons</strong> Understand how it works.</li>
+      <li><strong class="block text-content">Exercises</strong> Practise what you learn.</li>
+    </ul>
+  </section>
+</main>

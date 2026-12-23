@@ -1,0 +1,18 @@
+<article class="h-full overflow-hidden rounded-xl border border-line bg-surface"
+         [class.opacity-50]="!course().available">
+  <img [src]="'flags/' + course().flag + '.svg'" alt="" class="h-32 w-full object-cover" />
+
+  <div class="p-4">
+    <h2 class="text-xl font-bold">Spanish</h2>
+    <p class="text-muted">from {{ course().from }}</p>
+
+    @if (course().available) {
+      <a [routerLink]="['/courses', course().slug]"
+         class="mt-4 block rounded-lg bg-clemencia-green py-2 text-center font-semibold text-background hover:bg-clemencia-green-light">
+        Start
+      </a>
+    } @else {
+      <p class="mt-4 py-2 text-center text-muted">Coming soon</p>
+    }
+  </div>
+</article>
