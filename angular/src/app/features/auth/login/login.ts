@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
 import { AuthApi } from '../auth-api';
 
 @Component({
@@ -9,6 +9,7 @@ import { AuthApi } from '../auth-api';
 })
 export class Login {
   private authApi = inject(AuthApi);
+  private router = inject(Router);
 
   errorMessage = signal('');
   successMessage = signal('');
@@ -21,12 +22,11 @@ export class Login {
 
     this.authApi.login(username, password).subscribe({
       next: () => {
-        this.successMessage.set('You are logged in!')
-        // TODO: redirect to courses. Make sure to protect it.
+        this.router.navigate(['/courses']);
       },
       error: (err) => {
         console.log(err.status, err.error);
-        this.errorMessage.set('Could not log in. Check your email and password.')
+        this.errorMessage.set('Could not log in. Check your email and password.');
       },
     });
   }
