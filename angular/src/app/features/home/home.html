@@ -21,14 +21,33 @@
   </ul>
 </nav>
 
-<div class="mx-auto grid max-w-4xl gap-4 p-4 md:grid-cols-3">
-  <div class="rounded-xl border border-line bg-surface p-6 text-center">
-    <p>Learn Spanish through immersion</p>
-  </div>
-  <div class="rounded-xl border border-line bg-surface p-6 text-center">
-    <p>Stories for free</p>
-  </div>
-  <div class="rounded-xl border border-line bg-surface p-6 text-center">
-    <p>Native content</p>
-  </div>
+<div class="mx-auto mt-5 grid max-w-4xl gap-16 p-7 md:grid-cols-3">
+  <app-feature-card icon="waves" heading="Immersion"
+                    description="Dive into real Spanish and have fun doing it." />
+  <app-feature-card icon="book-open" heading="Free stories"
+                    description="Read and enjoy stories at no cost." />
+  <app-feature-card icon="messages-square" heading="Native content"
+                    description="Real Spanish, as native speakers use it." />
 </div>
+
+<footer class="border-t border-line bg-surface px-4 py-8">
+  <div class="mx-auto flex max-w-4xl flex-col gap-8 md:flex-row md:justify-between">
+    <div>
+      <h2 class="font-bold">Join the community</h2>
+      <p class="mt-2 text-sm text-muted">Practise, ask questions and meet other learners.</p>
+      <div class="mt-3 flex gap-4 text-clemencia-green">
+        <a href="https://discord.gg/DxGnJyYfVu" target="_blank" rel="noopener" class="hover:underline">Discord</a>
+        <a href="https://fluxer.gg/jjc14hQY" target="_blank" rel="noopener" class="hover:underline">Fluxer</a>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="font-bold">Are you a developer?</h2>
+      <p class="mt-2 text-sm text-muted">Help us build Clemencia.</p>
+      <a href="https://github.com/clemencia-org" target="_blank" rel="noopener"
+         class="mt-3 inline-block text-clemencia-green hover:underline">Contribute</a>
+    </div>
+  </div>
+
+  <p class="mt-8 text-center text-sm text-muted">© 2026 Clemencia</p>
+</footer>
