@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { inject, signal } from '@angular/core';
 import { AuthApi } from '../auth-api';
+import { ErrorCode } from '../../../shared/error-codes';
 
 @Component({
   imports: [RouterLink],
@@ -25,7 +26,11 @@ export class Register {
       next: () => this.successMessage.set('Account created! You can now log in.'),
       error: (err) => { 
         console.log(err.status, err.error);
-        this.errorMessage.set('Something went wrong. Please try again.')
+        if(err.error?.code === ErrorCode.UsernameTaken) {
+          this.errorMessage.set('This username is already taken.');
+          return;
+        }
+        this.errorMessage.set('Something went wrong. Please try again.');
       },
     });
   }
