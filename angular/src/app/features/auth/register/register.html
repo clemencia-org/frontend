@@ -20,6 +20,14 @@
              class="w-full rounded-lg border border-line bg-background px-3 py-2 focus:border-clemencia-green focus:outline-none" />
     </div>
 
+      @if (errorMessage()) {
+        <p role="alert" class="mt-4 text-center text-sm text-warning-red">{{ errorMessage() }}</p>
+      }
+
+      @if (successMessage()) {
+        <p role="status" class="mt-4 text-center text-sm text-clemencia-green">{{ successMessage() }}</p>
+      }
+
     <button type="submit"
             class="mt-2 cursor-pointer rounded-lg bg-clemencia-green py-2 font-semibold text-background hover:bg-clemencia-green-light">
       Register
@@ -30,12 +38,4 @@
     Already have an account?
     <a routerLink="/login" class="text-clemencia-green hover:underline">Log in</a>
   </p>
-
-  @if (errorMessage()) {
-    <p role="alert" class="mt-4 text-center text-sm text-warning-red">{{ errorMessage() }}</p>
-  }
-
-  @if (successMessage()) {
-    <p role="status" class="mt-4 text-center text-sm text-clemencia-green">{{ successMessage() }}</p>
-  }
 </main>
