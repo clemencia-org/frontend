@@ -1,0 +1,11 @@
+<nav class="flex w-full flex-wrap items-center justify-center gap-3 border-b border-line px-2 py-3 text-sm md:gap-10 md:px-12 md:py-4 md:text-base lg:gap-20">
+    <a routerLink="/" class="flex shrink-0 items-center">
+        <img src="/clemencia/logo-white.svg" alt="Home" class="h-10 w-auto md:h-16" />
+    </a>
+    <a routerLink="/courses" class="hover:text-clemencia-green-light transition-colors duration-300">Courses</a>
+    <a routerLink="lessons" routerLinkActive="text-clemencia-green font-bold" class="hover:text-clemencia-green-light transition-colors duration-300">Lessons</a>
+    <a routerLink="stories" routerLinkActive="text-clemencia-green font-bold" class="hover:text-clemencia-green-light transition-colors duration-300">Stories</a>
+    <a routerLink="exercises" routerLinkActive="text-clemencia-green font-bold" class="hover:text-clemencia-green-light transition-colors duration-300">Exercises</a>
+</nav>
+
+<router-outlet />
