@@ -2,7 +2,8 @@ import { Component } from '@angular/core';
 import { RouterLink, Router } from '@angular/router';
 import { inject, signal } from '@angular/core';
 import { AuthApi } from '../auth-api';
-import { ErrorCode } from '../../../shared/error-codes';
+import { ErrorCode, getDefaultErrorMessage, logApiError } from '../../../shared/error-codes';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   imports: [RouterLink],
@@ -30,13 +31,13 @@ export class Register {
 
     this.authApi.register(username, email, password).subscribe({
       next: () => this.router.navigate(['/courses']),
-      error: (err) => { 
-        console.log(err.status, err.error);
-        if(err.error?.code === ErrorCode.UsernameTaken) {
+      error: (err: HttpErrorResponse) => {
+        logApiError(err);
+        if (err.error?.code === ErrorCode.UsernameAlreadyExists) {
           this.errorMessage.set('This username is already taken.');
           return;
         }
-        this.errorMessage.set('Something went wrong. Please try again.');
+        this.errorMessage.set(getDefaultErrorMessage(err));
       },
     });
   }

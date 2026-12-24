@@ -1,6 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink, Router } from '@angular/router';
 import { AuthApi } from '../auth-api';
+import { ErrorCode, getDefaultErrorMessage, logApiError } from '../../../shared/error-codes';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-login',
@@ -24,9 +26,14 @@ export class Login {
       next: () => {
         this.router.navigate(['/courses']);
       },
-      error: (err) => {
-        console.log(err.status, err.error);
-        this.errorMessage.set('Could not log in. Check your email and password.');
+      error: (err: HttpErrorResponse) => {
+        logApiError(err);
+        const code = err.error?.code;
+        if (code === ErrorCode.UserNotFound || code === ErrorCode.PasswordIncorrect) {
+          this.errorMessage.set('Wrong username or password.');
+          return;
+        }
+        this.errorMessage.set(getDefaultErrorMessage(err));
       },
     });
   }

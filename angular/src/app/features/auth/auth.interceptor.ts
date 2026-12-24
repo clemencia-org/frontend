@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { catchError, switchMap, throwError } from 'rxjs';
 import { AuthApi } from './auth-api';
 
-const PUBLIC_URLS = ['/api/login', '/api/register', '/api/auth/refresh'];
+const PUBLIC_URLS = ['/api/auth/login', '/api/auth/register', '/api/auth/refresh'];
 
 function addToken(req: HttpRequest<unknown>) {
   const token = localStorage.getItem('token');
