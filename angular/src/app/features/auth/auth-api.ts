@@ -20,6 +20,15 @@ export class AuthApi {
     return this.saveSession(this.http.post<AuthResponse>('/api/auth/login', body));
   }
 
+  logout() {
+    return this.http.post('/api/auth/logout', {}).pipe(
+      tap(() => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('userId');
+      }),
+    );
+  }
+
   refresh() {
     const body = { user_id: Number(localStorage.getItem('userId')) };
 

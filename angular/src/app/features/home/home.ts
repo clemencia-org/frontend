@@ -1,6 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FeatureCard } from './feature-card/feature-card';
+import { inject, signal } from '@angular/core';
+import { AuthApi } from '../auth/auth-api';
+import { logApiError } from '../../shared/error-codes';
 
 @Component({
   imports: [RouterLink, FeatureCard],
@@ -9,10 +12,14 @@ import { FeatureCard } from './feature-card/feature-card';
   templateUrl: './home.html',
 })
 export class Home {
-  public loggedIn: boolean = !!localStorage.getItem('token');
+  private authApi = inject(AuthApi);
 
-  public logOut() {
-    localStorage.removeItem('token');
-    this.loggedIn = false;
+  loggedIn = signal(!!localStorage.getItem('token'));
+
+  logOut() {
+    this.authApi.logout().subscribe({
+      next: () => this.loggedIn.set(false),
+      error: (err) => logApiError(err),
+    });
   }
 }

@@ -8,9 +8,8 @@
 </header>
 <nav class="border-y border-line bg-surface p-4">
   <ul class="flex justify-center gap-4">
-    @if (loggedIn) {
+    @if (loggedIn()) {
       <li>
-        <!-- TODO: temporary logout. It only removes the access token; the refresh token cookie stays and can still get a new one -->
         <button type="button" (click)="logOut()" class="block cursor-pointer rounded-lg px-4 py-2 font-semibold hover:bg-line">
           Log out
         </button>
