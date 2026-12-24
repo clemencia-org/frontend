@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
 import { inject, signal } from '@angular/core';
 import { AuthApi } from '../auth-api';
 import { ErrorCode } from '../../../shared/error-codes';
@@ -12,18 +12,24 @@ import { ErrorCode } from '../../../shared/error-codes';
 })
 export class Register {
   private authApi = inject(AuthApi);
+  private router = inject(Router);
 
   errorMessage = signal('');
   successMessage = signal('');
 
-  onSubmit(event: Event, username: string, email: string, password: string) {
+  onSubmit(event: Event, username: string, email: string, password: string, confirmPassword: string) {
     event.preventDefault();
 
     this.errorMessage.set('');
     this.successMessage.set('');
 
+    if(password !== confirmPassword) {
+      this.errorMessage.set('Passwords do not match.');
+      return;
+    }
+
     this.authApi.register(username, email, password).subscribe({
-      next: () => this.successMessage.set('Account created! You can now log in.'),
+      next: () => this.router.navigate(['/courses']),
       error: (err) => { 
         console.log(err.status, err.error);
         if(err.error?.code === ErrorCode.UsernameTaken) {

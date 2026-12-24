@@ -1,7 +1,7 @@
 <main class="mx-auto max-w-sm px-4 py-12">
   <h1 class="text-center text-3xl font-bold text-clemencia-green">Create your account</h1>
 
-  <form (submit)="onSubmit($event, username.value, email.value, password.value)" class="mt-8 flex flex-col gap-4 rounded-xl border border-line bg-surface p-6">
+  <form (submit)="onSubmit($event, username.value, email.value, password.value, confirmPassword.value)" class="mt-8 flex flex-col gap-4 rounded-xl border border-line bg-surface p-6">
     <div>
       <label for="username" class="mb-1 block text-sm text-muted">Username</label>
       <input #username id="username" name="username" type="text" autocomplete="username" required
@@ -17,6 +17,12 @@
     <div>
       <label for="password" class="mb-1 block text-sm text-muted">Password</label>
       <input #password id="password" name="password" type="password" autocomplete="new-password" required minlength="8"
+             class="w-full rounded-lg border border-line bg-background px-3 py-2 focus:border-clemencia-green focus:outline-none" />
+    </div>
+
+    <div>
+      <label for="confirmPassword" class="mb-1 block text-sm text-muted">Confirm password</label>
+      <input #confirmPassword id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required minlength="8"
              class="w-full rounded-lg border border-line bg-background px-3 py-2 focus:border-clemencia-green focus:outline-none" />
     </div>
 
