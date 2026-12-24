@@ -8,4 +8,11 @@ import { FeatureCard } from './feature-card/feature-card';
   styleUrl: './home.css',
   templateUrl: './home.html',
 })
-export class Home {}
+export class Home {
+  public loggedIn: boolean = !!localStorage.getItem('token');
+
+  public logOut() {
+    localStorage.removeItem('token');
+    this.loggedIn = false;
+  }
+}

@@ -8,16 +8,25 @@
 </header>
 <nav class="border-y border-line bg-surface p-4">
   <ul class="flex justify-center gap-4">
-    <li>
-      <a routerLink="/login" class="block rounded-lg px-4 py-2 font-semibold hover:bg-line">
-        Log in
-      </a>
-    </li>
-    <li>
-      <a routerLink="/register" class="block rounded-lg bg-clemencia-green px-4 py-2 font-semibold text-background hover:bg-clemencia-green-light">
-        Register
-      </a>
-    </li>
+    @if (loggedIn) {
+      <li>
+        <!-- TODO: temporary logout. It only removes the access token; the refresh token cookie stays and can still get a new one -->
+        <button type="button" (click)="logOut()" class="block cursor-pointer rounded-lg px-4 py-2 font-semibold hover:bg-line">
+          Log out
+        </button>
+      </li>
+    } @else {
+      <li>
+        <a routerLink="/login" class="block rounded-lg px-4 py-2 font-semibold hover:bg-line">
+          Log in
+        </a>
+      </li>
+      <li>
+        <a routerLink="/register" class="block rounded-lg bg-clemencia-green px-4 py-2 font-semibold text-background hover:bg-clemencia-green-light">
+          Register
+        </a>
+      </li>
+    }
   </ul>
 </nav>
 
