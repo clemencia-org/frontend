@@ -14,13 +14,13 @@ export class Login {
   errorMessage = signal('');
   successMessage = signal('');
 
-  onSubmit(event: Event, username: string, password: string) {
+  onSubmit(event: Event, username: string, password: string, staySignedIn: boolean) {
     event.preventDefault();
 
     this.errorMessage.set('');
     this.successMessage.set('');
 
-    this.authApi.login(username, password).subscribe({
+    this.authApi.login(username, password, staySignedIn).subscribe({
       next: () => {
         this.router.navigate(['/courses']);
       },

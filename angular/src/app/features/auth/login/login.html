@@ -1,7 +1,7 @@
 <main class="mx-auto max-w-sm px-4 py-12">
   <h1 class="text-center text-3xl font-bold text-clemencia-green">Welcome back</h1>
 
-  <form (submit)="onSubmit($event, username.value, password.value)" class="mt-8 flex flex-col gap-4 rounded-xl border border-line bg-surface p-6">
+  <form (submit)="onSubmit($event, username.value, password.value, staySignedIn.checked)" class="mt-8 flex flex-col gap-4 rounded-xl border border-line bg-surface p-6">
     <div>
       <label for="username" class="mb-1 block text-sm text-muted">Username</label>
       <input #username id="username" name="username" type="text" autocomplete="username" required
@@ -13,6 +13,11 @@
       <input #password id="password" name="password" type="password" autocomplete="current-password" required
              class="w-full rounded-lg border border-line bg-background px-3 py-2 focus:border-clemencia-green focus:outline-none" />
     </div>
+
+    <label class="flex items-center justify-center my-2 gap-2 text-sm text-muted">
+      <input #staySignedIn type="checkbox" class="size-4 accent-clemencia-green" />
+      Stay signed in
+    </label>
 
     @if (errorMessage()) {
       <p role="alert" class="text-center text-sm text-warning-red">{{ errorMessage() }}</p>
