@@ -9,6 +9,7 @@ import { ItemList } from './features/courses/item-list/item-list';
 import { Reader } from './features/courses/reader/reader';
 import { Exercise } from './features/courses/exercise/exercise';
 import { MainLayout } from './layouts/main-layout/main-layout';
+import { adminGuard } from './features/admin/admin.guard';
 
 export const routes: Routes = [
     {path: '', component: Home},
@@ -40,5 +41,33 @@ export const routes: Routes = [
             { path: 'exercises/:itemId', component: Exercise },
         ]
     },
+
+    {
+        path: 'admin',
+        canActivate: [adminGuard],
+        children: [
+            {
+                path: '',
+                loadComponent: () => import('./features/admin/dashboard/dashboard').then(m => m.Dashboard)
+            },
+            {
+                path: 'courses/:courseSlug',
+                loadComponent: () => import('./features/admin/course-editor/course-editor').then(m => m.CourseEditor)
+            },
+            {
+                path: 'courses/:courseSlug/items',
+                loadComponent: () => import('./features/admin/item-list/item-list').then(m => m.ItemList),
+            },
+            {
+                path: 'courses/:courseSlug/items/new',
+                loadComponent: () => import('./features/admin/item-editor/item-editor').then(m => m.ItemEditor),
+            },
+            {
+                path: 'courses/:courseSlug/:itemType/new',
+                loadComponent: () => import('./features/admin/item-editor/item-editor').then(m => m.ItemEditor)
+            }
+        ]
+    },
+    
     {path: '**', redirectTo: ''}
 ];

@@ -1,0 +1,55 @@
+<div class="mx-auto max-w-5xl px-6 py-10">
+
+    <a [routerLink]="['/admin/courses', courseSlug]"
+        class="mb-8 inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-clemencia-green">
+        Back to course
+    </a>
+
+    <header class="mb-10">
+        <h1 class="text-3xl font-bold text-content">
+            Course items
+        </h1>
+        <p class="mt-2 text-muted">
+            Manage all items in {{ courseSlug }}.
+        </p>
+    </header>
+
+    @if (loading()) {
+    <p class="text-muted">Loading items...</p>
+    } @else if (error()) {
+    <p class="text-warning-red">Could not load items. Please try again.</p>
+    } @else if (items().length === 0) {
+    <p class="text-muted">No items available yet.</p>
+    } @else {
+    <div class="space-y-3">
+        @for (item of items(); track item.id) {
+        <article
+            class="flex flex-col gap-4 rounded-xl border border-line bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
+
+            <div>
+                <h2 class="font-bold text-content">
+                    {{ item.kind }}
+                </h2>
+
+                <p class="mt-1 text-sm text-muted">
+                    {{ item.blocks.length }} blocks
+                </p>
+            </div>
+
+            <div class="flex gap-3">
+                <a [routerLink]="['/admin/courses', courseSlug, 'items', item.id, 'edit']"
+                    class="flex-1 rounded-lg border border-line px-4 py-2 text-center font-semibold text-content hover:bg-line">
+                    Edit
+                </a>
+
+                <button type="button" (click)="deleteItem(item.id)"
+                    class="flex-1 rounded-lg bg-warning-red px-4 py-2 font-semibold text-white hover:brightness-90">
+                    Delete
+                </button>
+            </div>
+
+        </article>
+        }
+    </div>
+    }
+</div>

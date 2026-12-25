@@ -1,0 +1,48 @@
+<div class="mx-auto max-w-6xl px-6 py-10">
+
+    <header class="mb-10">
+        <h1 class="text-3xl font-bold text-content">
+        Course management
+        </h1>
+        <p class="mt-2 text-muted">
+        Select a course to manage its lessons, stories and exercises.
+        </p>
+    </header>
+
+    @if (loading()) {
+    <p class="text-muted">Loading courses...</p>
+    } @else if (error()) {
+    <p class="text-warning-red">
+      Could not load courses. Please try again.
+    </p>
+    } @else if (courses().length === 0) {
+    <p class="text-muted">No courses available yet.</p>
+    } @else {
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+        @for (course of courses(); track course.id) {
+        <article class="flex flex-col rounded-xl border border-line bg-surface p-6">
+
+          <h2 class="text-xl font-bold text-content">
+            {{ course.slug }}
+          </h2>
+
+          <p>
+            Learn {{ course.toLanguage }} through {{ course.fromLanguage }} 
+          </p>
+
+          <a
+            [routerLink]="['/admin/courses', course.slug]"
+            class="mt-6 rounded-lg bg-clemencia-green px-4 py-3 text-center font-semibold text-background hover:bg-clemencia-green-light"
+          >
+            Edit course
+          </a>
+
+        </article>
+        }
+
+    </div>
+    }
+
+</div>
