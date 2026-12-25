@@ -1,1 +1,41 @@
-<p>item-list works!</p>
+@if (errorMessage()) {
+<div class="mx-auto mb-6 max-w-xl px-4 mt-10">
+    <p class="rounded-lg border border-warning-red/30 bg-surface p-4 text-warning-red">
+        {{ errorMessage() }}
+    </p>
+</div>
+}
+
+<div class="mx-auto flex w-full max-w-2xl flex-col items-center gap-4 px-4 py-6">
+
+    @for (item of filteredItems(); track item.id) {
+    <article
+        class="flex w-full flex-col justify-between gap-5 rounded-xl border border-line bg-surface p-5 shadow-sm transition hover:border-clemencia-green hover:shadow-md">
+        <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-clemencia-green">
+                {{ item.kind }}
+            </span>
+
+            <h2 class="mt-2 text-xl font-bold text-content">
+                {{ item.kind }} #{{ item.id }}
+            </h2>
+
+            <p class="mt-2 text-sm text-muted">
+                Explore this {{ kind }} and continue learning.
+            </p>
+        </div>
+
+        <a [routerLink]="[item.id]"
+            class="block rounded-lg bg-clemencia-green px-4 py-3 text-center font-semibold text-background transition hover:bg-clemencia-green-light">
+            Start reading
+        </a>
+    </article>
+    } @empty {
+    @if (!loading() && !errorMessage()) {
+    <p class="py-10 text-center text-muted">
+        No contents available yet.
+    </p>
+    }
+    }
+    
+</div>

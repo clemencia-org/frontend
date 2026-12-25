@@ -1,5 +1,15 @@
 export type ItemKind = 'Lesson' | 'Story' | 'Exercise';
 
+export interface CourseResponse {
+  course: {
+    id: number;
+    slug: string;
+    from: string;
+    to: string;
+  };
+  items: CourseItem[];
+}
+
 export interface Block {
   id?: number;
   title: string | null;
